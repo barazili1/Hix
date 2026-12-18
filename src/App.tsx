@@ -7,6 +7,7 @@ import SettingsView from './components/SettingsView';
 import GameSelection from './components/GameSelection';
 import CrashGame from './components/CrashGame';
 import ParticleBackground from './components/ParticleBackground';
+import FloatingSupportButton from './components/FloatingSupportButton';
 import { ViewState, Platform, AccessKey, SelectedGame } from './types';
 import { translations, Language } from './utils/translations';
 import { audioManager } from './utils/audioManager';
@@ -170,6 +171,7 @@ const App: React.FC = () => {
             </div>
         </main>
       </div>
+      {view !== 'splash' && <FloatingSupportButton />}
     </div>
   );
 };
