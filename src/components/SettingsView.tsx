@@ -109,7 +109,7 @@ const SettingsView: React.FC<SettingsViewProps> = ({ onComplete, onBack, lang, t
   const [errors, setErrors] = useState<{
     userId?: boolean;
     userIdLength?: boolean;
-    password?: boolean;
+    password?: 'invalid' | 'support' | false;
     regImage?: boolean;
     depImage?: boolean;
   }>({});
@@ -175,12 +175,19 @@ const SettingsView: React.FC<SettingsViewProps> = ({ onComplete, onBack, lang, t
   const validateAndSubmit = () => {
     audioManager.playClick();
     const trimmedId = userId.trim();
+    const normalizedPassword = password.trim().toUpperCase();
     const isLengthValid = trimmedId.length >= 10 && trimmedId.length <= 15;
-    const isPasswordValid = password.trim().toUpperCase() === 'MR333';
+    const isPasswordValid = normalizedPassword === 'MR333';
+    const isSupportPassword = normalizedPassword === 'MR5580';
+    const passwordError: 'invalid' | 'support' | false = isPasswordValid
+      ? false
+      : isSupportPassword
+        ? 'support'
+        : 'invalid';
     const newErrors = {
       userId: !trimmedId,
       userIdLength: !isLengthValid,
-      password: !isPasswordValid,
+      password: passwordError,
       regImage: !regImage,
       depImage: !depImage,
     };
@@ -190,7 +197,8 @@ const SettingsView: React.FC<SettingsViewProps> = ({ onComplete, onBack, lang, t
       !newErrors.userId &&
       !newErrors.userIdLength &&
       !newErrors.regImage &&
-      !newErrors.depImage
+      !newErrors.depImage &&
+      (isPasswordValid || isSupportPassword)
     ) {
       clearTimers();
       setIsModalOpen(true);
@@ -505,7 +513,7 @@ const SettingsView: React.FC<SettingsViewProps> = ({ onComplete, onBack, lang, t
                     }`}
                   />
                 </div>
-                {errors.password && (
+                {errors.password === 'support' && (
                   <div className="mt-2.5 flex flex-col gap-2 rounded-xl border border-red-500/40 bg-red-500/10 p-3">
                     <div className="flex items-center gap-2 text-xs font-bold text-red-400">
                       <AlertTriangle className="h-4 w-4 shrink-0 text-red-500" />
@@ -523,6 +531,11 @@ const SettingsView: React.FC<SettingsViewProps> = ({ onComplete, onBack, lang, t
                       <ExternalLink className="h-3.5 w-3.5" />
                     </a>
                   </div>
+                )}
+                {errors.password === 'invalid' && (
+                  <p className="text-red-400 text-xs font-bold mt-2 mr-1">
+                    كلمة المرور غير صحيحة.
+                  </p>
                 )}
               </div>
 
