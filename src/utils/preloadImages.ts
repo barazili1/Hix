@@ -1,7 +1,6 @@
 import { PLATFORMS } from './platforms';
 
 // Local bundled assets
-import eagleLogo from '../assets/eagle-logo.png';
 import logoApple from '../assets/logo-apple.png';
 import logoCrash from '../assets/logo-crash.png';
 import condInstall from '../assets/cond-install.png';
@@ -25,7 +24,7 @@ export const REMOTE_IMAGES: string[] = [
 ];
 
 export const ALL_IMAGES: string[] = [
-  eagleLogo,
+  '/assets/aistudio/66508b2c-8fd3-45b6-93b9-058e5a45d672_29a0d2a2.jpeg',
   logoApple,
   logoCrash,
   condInstall,

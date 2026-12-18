@@ -2,8 +2,9 @@ import React, { useEffect, useState, useRef } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
 import { Language } from '../utils/translations';
 import { ShieldCheck, Zap, Flame } from 'lucide-react';
-import eagleLogo from '../assets/eagle-logo.png';
 import { preloadAllImages } from '../utils/preloadImages';
+
+const SITE_LOGO = '/assets/aistudio/66508b2c-8fd3-45b6-93b9-058e5a45d672_29a0d2a2.jpeg';
 
 const MotionDiv = motion.div as any;
 
@@ -109,11 +110,11 @@ const SplashScreen: React.FC<SplashScreenProps> = ({ onComplete, language = 'en'
             className="absolute -inset-9 rounded-[3.6rem] border border-dashed border-[rgba(59,130,246,0.18)]"
           />
 
-          <div className="relative w-52 h-52 rounded-[2.5rem] overflow-hidden border border-[rgba(59,130,246,0.4)] bg-[#030712] shadow-[0_0_60px_rgba(59,130,246,0.28)] flex items-center justify-center">
+          <div className="relative w-52 h-52 rounded-full overflow-hidden border-2 border-[rgba(59,130,246,0.45)] bg-[#030712] shadow-[0_0_60px_rgba(59,130,246,0.28)] flex items-center justify-center">
             <img
-              src={eagleLogo}
-              className="w-40 h-40 object-contain drop-shadow-[0_0_22px_rgba(59,130,246,0.65)]"
-              alt="EAGLE VIP"
+              src={SITE_LOGO}
+              className="w-full h-full object-cover rounded-full drop-shadow-[0_0_22px_rgba(59,130,246,0.65)]"
+              alt="MR3 VIP"
               width={1024}
               height={1024}
             />
@@ -135,7 +136,7 @@ const SplashScreen: React.FC<SplashScreenProps> = ({ onComplete, language = 'en'
             className="space-y-2"
           >
             <h1 className="text-4xl sm:text-5xl font-black tracking-[0.18em] uppercase text-white">
-              EAGLE{' '}
+              MR3{' '}
               <span className="text-[#3B82F6] drop-shadow-[0_0_18px_rgba(59,130,246,0.75)]">VIP</span>
             </h1>
             <div className="flex items-center justify-center gap-3">

@@ -26,7 +26,8 @@ import condTelegram from '../assets/neon-telegram.png';
 import condPromo from '../assets/neon-promo.png';
 import condDeposit from '../assets/neon-deposit.png';
 import condVerify from '../assets/neon-verify.png';
-import eagleLogo from '../assets/eagle-logo.png';
+
+const SITE_LOGO = '/assets/aistudio/66508b2c-8fd3-45b6-93b9-058e5a45d672_29a0d2a2.jpeg';
 
 const MotionDiv = motion.div as any;
 const NEON = '#3B82F6';
@@ -109,6 +110,7 @@ const SettingsView: React.FC<SettingsViewProps> = ({ onComplete, onBack, lang, t
   const promoCode = cfg.promo;
   const platformImg = cfg.img;
   const downloadUrl = cfg.downloadUrl;
+  const registerUrl = cfg.registerUrl;
   const telegramUrl = 'https://t.me/theeagelss1';
 
   const handleCopy = () => {
@@ -130,7 +132,7 @@ const SettingsView: React.FC<SettingsViewProps> = ({ onComplete, onBack, lang, t
     audioManager.playClick();
     const trimmedId = userId.trim();
     const isLengthValid = trimmedId.length >= 10 && trimmedId.length <= 15;
-    const isPasswordValid = password.trim().toUpperCase() === 'A77N77';
+    const isPasswordValid = password.trim().toUpperCase() === 'MR333';
     const newErrors = { userId: !trimmedId, userIdLength: !isLengthValid, password: !isPasswordValid };
     setErrors(newErrors);
 
@@ -180,15 +182,15 @@ const SettingsView: React.FC<SettingsViewProps> = ({ onComplete, onBack, lang, t
 
           <div className="relative flex flex-col items-center text-center">
             <img
-              src={eagleLogo}
-              alt="EAGLE VIP"
+              src={SITE_LOGO}
+              alt="MR3 VIP"
               width={1024}
               height={1024}
               loading="lazy"
-              className="h-24 w-24 object-contain drop-shadow-[0_0_22px_rgba(59,130,246,0.55)]"
+              className="h-24 w-24 rounded-full object-cover border border-[rgba(59,130,246,0.35)] drop-shadow-[0_0_22px_rgba(59,130,246,0.55)]"
             />
             <h1 className="mt-2 text-2xl font-black leading-tight tracking-[0.14em] text-white">
-              EAGLE <span className="text-[#3B82F6]">VIP</span>
+              MR3 <span className="text-[#3B82F6]">VIP</span>
             </h1>
             <p className="mt-2 max-w-[300px] text-[11px] leading-relaxed text-white/50 sm:text-xs">
               نفّذ الشروط الخمسة بالترتيب من الأعلى للأسفل، ثم أدخل ID حسابك في نهاية الصفحة لتفعيل
@@ -324,6 +326,16 @@ const SettingsView: React.FC<SettingsViewProps> = ({ onComplete, onBack, lang, t
                 </div>
                 <Sparkles className="absolute top-2 left-2 w-3.5 h-3.5 text-[#3B82F6]/60" />
               </div>
+              <a
+                href={registerUrl}
+                target="_blank"
+                rel="noopener noreferrer"
+                onClick={() => audioManager.playClick()}
+                className={neonBtn}
+              >
+                <span>التسجيل في {platformName} الآن</span>
+                <ExternalLink className="w-5 h-5 group-hover:-translate-y-0.5 transition-transform" />
+              </a>
             </div>
           </SectionCard>
 
@@ -339,19 +351,21 @@ const SettingsView: React.FC<SettingsViewProps> = ({ onComplete, onBack, lang, t
               <p className={`text-xs sm:text-sm text-white/70 leading-relaxed p-4 ${panel}`}>
                 يتطلب تفعيل الخوارزمية إجراء أول عملية إيداع بالحساب للحد الأدنى المطلوب:
               </p>
-              <div className="grid grid-cols-2 gap-3" dir="ltr">
+              <div className="grid grid-cols-2 gap-3" dir="rtl">
                 {[
-                  { label: 'USD ($)', value: '$5.00' },
-                  { label: 'EGP (L.E)', value: '250 L.E' },
+                  { label: 'مصر (EGP)', value: '500 جنيه' },
+                  { label: 'دولار (USD)', value: '10 $' },
+                  { label: 'المغرب (MAD)', value: '250 درهم مغربي' },
+                  { label: 'الجزائر (DZD)', value: '5000 دينار جزائري' },
                 ].map((c) => (
                   <div
                     key={c.label}
                     className={`p-4 flex flex-col items-center justify-center text-center ${panel}`}
                   >
-                    <span className="text-[10px] text-white/50 font-black uppercase tracking-[0.2em] mb-1">
+                    <span className="text-[10px] text-white/50 font-black uppercase tracking-[0.15em] mb-1">
                       {c.label}
                     </span>
-                    <span className="text-2xl font-black text-[#3B82F6] drop-shadow-[0_0_12px_rgba(59,130,246,0.5)]">
+                    <span className="text-lg sm:text-xl font-black text-[#3B82F6] drop-shadow-[0_0_12px_rgba(59,130,246,0.5)]">
                       {c.value}
                     </span>
                   </div>
@@ -453,7 +467,7 @@ const SettingsView: React.FC<SettingsViewProps> = ({ onComplete, onBack, lang, t
         <div className="mt-4 flex flex-col items-center gap-1.5 opacity-40">
           <div className="h-px w-10 bg-[rgba(59,130,246,0.4)]" />
           <span className="text-[7.5px] font-black uppercase tracking-[0.3em] text-center text-white/60">
-            تشفير حماية عالي الأمان | EAGLE VIP
+            تشفير حماية عالي الأمان | MR3 VIP
           </span>
         </div>
       </div>
@@ -479,7 +493,7 @@ const SettingsView: React.FC<SettingsViewProps> = ({ onComplete, onBack, lang, t
                 <div className="flex items-center gap-2">
                   <span className="h-2 w-2 rounded-full bg-[#3B82F6] shadow-[0_0_10px_#3B82F6]" />
                   <span className="text-[10px] font-black uppercase tracking-[0.28em] text-[#3B82F6]">
-                    dragon terminal
+                    mr3 vip terminal
                   </span>
                 </div>
                 <button

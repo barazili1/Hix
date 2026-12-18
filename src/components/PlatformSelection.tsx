@@ -3,8 +3,9 @@ import { motion } from 'framer-motion';
 import { Platform } from '../types';
 import { Check, ChevronLeft, Snowflake, Users, Lock, Signal } from 'lucide-react';
 import { audioManager } from '../utils/audioManager';
-import eagleLogo from '../assets/eagle-logo.png';
 import { PLATFORMS } from '../utils/platforms';
+
+const SITE_LOGO = '/assets/aistudio/66508b2c-8fd3-45b6-93b9-058e5a45d672_29a0d2a2.jpeg';
 
 const MotionDiv = motion.div as any;
 
@@ -14,11 +15,11 @@ interface PlatformSelectionProps {
 }
 
 const PlatformSelection: React.FC<PlatformSelectionProps> = ({ onSelect }) => {
-  const [selected, setSelected] = useState<Platform>('linebet_v2');
+  const [selected, setSelected] = useState<Platform>('paripulse');
   const [isConnecting, setIsConnecting] = useState(false);
   const [onlineUsers, setOnlineUsers] = useState(Math.floor(Math.random() * (2500 - 1800) + 1800));
 
-  const platforms = [PLATFORMS.linebet_v2, PLATFORMS.onexbet, PLATFORMS.linebet_v1];
+  const platforms = [PLATFORMS.paripulse];
 
   const selectedNode = platforms.find((p) => p.id === selected) || platforms[0]!;
 
@@ -63,12 +64,12 @@ const PlatformSelection: React.FC<PlatformSelectionProps> = ({ onSelect }) => {
           <div className="relative">
             <div className="absolute inset-0 rounded-full bg-[rgba(59,130,246,0.20)] blur-2xl" />
             <img
-              src={eagleLogo}
-              alt="EAGLE VIP"
-              className="relative h-24 w-24 object-contain drop-shadow-[0_0_24px_rgba(59,130,246,0.5)]"
+              src={SITE_LOGO}
+              alt="MR3 VIP"
+              className="relative h-24 w-24 rounded-full object-cover border border-[rgba(59,130,246,0.35)] drop-shadow-[0_0_24px_rgba(59,130,246,0.5)]"
             />
           </div>
-          <span className="mt-4 text-[10px] font-black uppercase tracking-[0.45em] text-white/30">Dragon VIP</span>
+          <span className="mt-4 text-[10px] font-black uppercase tracking-[0.45em] text-white/30">MR3 VIP</span>
           <h1 className="mt-2 text-[30px] font-black leading-tight tracking-tight">
             اختر <span className="text-[#3B82F6]">منصتك</span>
           </h1>

@@ -16,7 +16,7 @@ const App: React.FC = () => {
   const [view, setView] = useState<ViewState>('splash');
   const [lang, setLang] = useState<Language>('ar');
   const [userId, setUserId] = useState<string>('');
-  const [selectedPlatform, setSelectedPlatform] = useState<Platform>('linebet_v1');
+  const [selectedPlatform, setSelectedPlatform] = useState<Platform>('paripulse');
   const [isLangMenuOpen, setIsLangMenuOpen] = useState(false);
   const [accessKeyData, setAccessKeyData] = useState<AccessKey | null>(null);
 
