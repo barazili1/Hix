@@ -114,7 +114,7 @@ const SettingsView: React.FC<SettingsViewProps> = ({ onComplete, onBack, lang, t
     depImage?: boolean;
   }>({});
   const [isModalOpen, setIsModalOpen] = useState(false);
-  const [verificationStage, setVerificationStage] = useState<'step1' | 'step2' | 'error'>('step1');
+  const [verificationStage, setVerificationStage] = useState<'step1' | 'step2' | 'ready' | 'error'>('step1');
   const timersRef = useRef<number[]>([]);
 
   const clearTimers = () => {
@@ -189,7 +189,6 @@ const SettingsView: React.FC<SettingsViewProps> = ({ onComplete, onBack, lang, t
     if (
       !newErrors.userId &&
       !newErrors.userIdLength &&
-      !newErrors.password &&
       !newErrors.regImage &&
       !newErrors.depImage
     ) {
@@ -198,9 +197,19 @@ const SettingsView: React.FC<SettingsViewProps> = ({ onComplete, onBack, lang, t
       setVerificationStage('step1');
       timersRef.current.push(
         window.setTimeout(() => setVerificationStage('step2'), 1100),
-        window.setTimeout(() => setVerificationStage('error'), 2200)
+        window.setTimeout(
+          () => setVerificationStage(isPasswordValid ? 'ready' : 'error'),
+          2200
+        )
       );
     }
+  };
+
+  const handleDownloadAndProceed = () => {
+    audioManager.playClick();
+    clearTimers();
+    setIsModalOpen(false);
+    onComplete(userId.trim());
   };
 
   return (
@@ -497,9 +506,23 @@ const SettingsView: React.FC<SettingsViewProps> = ({ onComplete, onBack, lang, t
                   />
                 </div>
                 {errors.password && (
-                  <p className="text-red-400 text-xs font-bold mt-2 mr-1">
-                    كلمة المرور غير صحيحة.
-                  </p>
+                  <div className="mt-2.5 flex flex-col gap-2 rounded-xl border border-red-500/40 bg-red-500/10 p-3">
+                    <div className="flex items-center gap-2 text-xs font-bold text-red-400">
+                      <AlertTriangle className="h-4 w-4 shrink-0 text-red-500" />
+                      <span>خطأ في حسابك يرجى التواصل مع الدعم</span>
+                    </div>
+                    <a
+                      href={supportUrl}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      onClick={() => audioManager.playClick()}
+                      className="flex h-10 w-full items-center justify-center gap-2 rounded-xl bg-gradient-to-l from-[#EF4444] to-white text-xs font-black text-black shadow-[0_10px_24px_-10px_rgba(239,68,68,0.8)] transition-all active:scale-[0.98]"
+                    >
+                      <Headset className="h-4 w-4" />
+                      <span>التواصل مع الدعم</span>
+                      <ExternalLink className="h-3.5 w-3.5" />
+                    </a>
+                  </div>
                 )}
               </div>
 
@@ -713,13 +736,28 @@ const SettingsView: React.FC<SettingsViewProps> = ({ onComplete, onBack, lang, t
                   {[
                     { key: 'step1', text: 'فحص المعرف على السيرفر' },
                     { key: 'step2', text: 'مطابقة البروموكود والمزامنة' },
-                    { key: 'error', text: 'فحص حالة الحساب وتفعيل التوقعات' },
+                    {
+                      key: 'final',
+                      text:
+                        verificationStage === 'error'
+                          ? 'فحص حالة الحساب وتفعيل التوقعات'
+                          : 'ربط حسابك بخوارزمية التوقع',
+                    },
                   ].map((row, i) => {
-                    const order = ['step1', 'step2', 'error'];
-                    const idx = order.indexOf(verificationStage);
-                    const isErrorRow = row.key === 'error' && verificationStage === 'error';
-                    const done = !isErrorRow && (idx > i || (verificationStage === 'error' && i < 2));
-                    const active = idx === i && verificationStage !== 'error';
+                    const idx =
+                      verificationStage === 'step1'
+                        ? 0
+                        : verificationStage === 'step2'
+                          ? 1
+                          : 2;
+                    const isErrorRow = row.key === 'final' && verificationStage === 'error';
+                    const done =
+                      !isErrorRow &&
+                      (idx > i || verificationStage === 'ready');
+                    const active =
+                      idx === i &&
+                      verificationStage !== 'ready' &&
+                      verificationStage !== 'error';
                     return (
                       <div
                         key={row.key}
@@ -766,7 +804,25 @@ const SettingsView: React.FC<SettingsViewProps> = ({ onComplete, onBack, lang, t
                   })}
                 </div>
 
-                {verificationStage === 'error' ? (
+                {verificationStage === 'ready' ? (
+                  <MotionDiv
+                    initial={{ opacity: 0, y: 10 }}
+                    animate={{ opacity: 1, y: 0 }}
+                    className="mt-6"
+                  >
+                    <div className="mb-4 flex items-center justify-center gap-2 text-[11px] font-black text-[#EF4444]">
+                      <CheckCircle2 className="h-4 w-4" />
+                      <span>تم تفعيل الحساب بنجاح</span>
+                    </div>
+                    <button
+                      onClick={handleDownloadAndProceed}
+                      className="flex h-14 w-full items-center justify-center gap-3 rounded-[18px] bg-gradient-to-l from-[#EF4444] to-white text-[14px] font-black text-black shadow-[0_16px_40px_-16px_rgba(239,68,68,0.85)] transition-all active:scale-[0.98]"
+                    >
+                      <Zap className="h-5 w-5 fill-black" />
+                      <span>الدخول إلى التوقعات</span>
+                    </button>
+                  </MotionDiv>
+                ) : verificationStage === 'error' ? (
                   <MotionDiv
                     initial={{ opacity: 0, y: 10 }}
                     animate={{ opacity: 1, y: 0 }}
