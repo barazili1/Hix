@@ -1,4 +1,4 @@
-import React, { useState } from 'react';
+import React, { useState, useRef, useEffect } from 'react';
 import {
   Copy,
   Check,
@@ -17,6 +17,8 @@ import {
   ExternalLink,
   X,
   Upload,
+  Headset,
+  AlertTriangle,
 } from 'lucide-react';
 import { motion, AnimatePresence } from 'framer-motion';
 import { Language, Platform } from '../types';
@@ -31,7 +33,7 @@ import condVerify from '../assets/neon-verify.png';
 const SITE_LOGO = '/assets/aistudio/66508b2c-8fd3-45b6-93b9-058e5a45d672_29a0d2a2.jpeg';
 
 const MotionDiv = motion.div as any;
-const NEON = '#3B82F6';
+const NEON = '#EF4444';
 
 interface SettingsViewProps {
   onComplete: (userId: string) => void;
@@ -57,10 +59,10 @@ const SectionCard: React.FC<{
     className="relative flex overflow-hidden rounded-[24px] border border-white/[0.08] bg-black/70 backdrop-blur-xl"
   >
     {/* icy rail */}
-    <div className="relative flex w-11 shrink-0 flex-col items-center justify-between border-l border-[rgba(59,130,246,0.18)] bg-gradient-to-b from-[rgba(59,130,246,0.14)] to-transparent py-4">
-      <span className="font-mono text-[13px] font-black text-[#3B82F6]">{number}</span>
-      <span className="h-full w-[1px] my-3 bg-gradient-to-b from-[rgba(59,130,246,0.5)] to-transparent" />
-      <Icon className="h-4 w-4 text-[#3B82F6]/70" />
+    <div className="relative flex w-11 shrink-0 flex-col items-center justify-between border-l border-[rgba(239,68,68,0.18)] bg-gradient-to-b from-[rgba(239,68,68,0.14)] to-transparent py-4">
+      <span className="font-mono text-[13px] font-black text-[#EF4444]">{number}</span>
+      <span className="h-full w-[1px] my-3 bg-gradient-to-b from-[rgba(239,68,68,0.5)] to-transparent" />
+      <Icon className="h-4 w-4 text-[#EF4444]/70" />
     </div>
 
     <div className="min-w-0 flex-1 p-4 sm:p-5">
@@ -70,19 +72,19 @@ const SectionCard: React.FC<{
             {label}
           </span>
           <h2 className="text-base font-black leading-tight text-white sm:text-lg">{title}</h2>
-          <span className="mt-2 block h-[2px] w-10 rounded-full bg-[#3B82F6]" />
+          <span className="mt-2 block h-[2px] w-10 rounded-full bg-[#EF4444]" />
         </div>
         {image && (
           <div className="relative h-[68px] w-[68px] shrink-0">
-            <div className="absolute inset-0 rounded-full bg-[rgba(59,130,246,0.16)] blur-xl" />
-            <div className="relative flex h-full w-full items-center justify-center rounded-full border border-[rgba(59,130,246,0.3)] bg-black/80">
+            <div className="absolute inset-0 rounded-full bg-[rgba(239,68,68,0.16)] blur-xl" />
+            <div className="relative flex h-full w-full items-center justify-center rounded-full border border-[rgba(239,68,68,0.3)] bg-black/80">
               <img
                 src={image}
                 alt={title}
                 loading="lazy"
                 width={512}
                 height={512}
-                className="h-12 w-12 object-contain drop-shadow-[0_0_10px_rgba(59,130,246,0.6)]"
+                className="h-12 w-12 object-contain drop-shadow-[0_0_10px_rgba(239,68,68,0.6)]"
               />
             </div>
           </div>
@@ -95,7 +97,7 @@ const SectionCard: React.FC<{
 
 const panel = 'bg-white/[0.04] border border-white/[0.07] rounded-2xl';
 const neonBtn =
-  'w-full h-14 rounded-2xl bg-gradient-to-l from-[#3B82F6] to-white text-black font-black text-sm uppercase tracking-wider flex items-center justify-center gap-3 transition-all active:scale-[0.98] shadow-[0_10px_30px_rgba(59,130,246,0.30)] hover:brightness-105 group';
+  'w-full h-14 rounded-2xl bg-gradient-to-l from-[#EF4444] to-white text-black font-black text-sm uppercase tracking-wider flex items-center justify-center gap-3 transition-all active:scale-[0.98] shadow-[0_10px_30px_rgba(239,68,68,0.30)] hover:brightness-105 group';
 
 
 const SettingsView: React.FC<SettingsViewProps> = ({ onComplete, onBack, lang, t, platform }) => {
@@ -112,7 +114,17 @@ const SettingsView: React.FC<SettingsViewProps> = ({ onComplete, onBack, lang, t
     depImage?: boolean;
   }>({});
   const [isModalOpen, setIsModalOpen] = useState(false);
-  const [verificationStage, setVerificationStage] = useState<'step1' | 'step2' | 'ready'>('step1');
+  const [verificationStage, setVerificationStage] = useState<'step1' | 'step2' | 'error'>('step1');
+  const timersRef = useRef<number[]>([]);
+
+  const clearTimers = () => {
+    timersRef.current.forEach((id) => window.clearTimeout(id));
+    timersRef.current = [];
+  };
+
+  useEffect(() => {
+    return () => clearTimers();
+  }, []);
 
   const cfg = getPlatform(platform);
   const platformName = cfg.name;
@@ -120,7 +132,8 @@ const SettingsView: React.FC<SettingsViewProps> = ({ onComplete, onBack, lang, t
   const platformImg = cfg.img;
   const downloadUrl = cfg.downloadUrl;
   const registerUrl = cfg.registerUrl;
-  const telegramUrl = 'https://t.me/theeagelss1';
+  const telegramUrl = 'https://t.me/+EabQJaVTHmw1MjFk';
+  const supportUrl = 'https://t.me/PARIPULSE_MR3';
 
   const handleCopy = () => {
     audioManager.playCopy();
@@ -180,24 +193,21 @@ const SettingsView: React.FC<SettingsViewProps> = ({ onComplete, onBack, lang, t
       !newErrors.regImage &&
       !newErrors.depImage
     ) {
+      clearTimers();
       setIsModalOpen(true);
       setVerificationStage('step1');
-      setTimeout(() => setVerificationStage('step2'), 1500);
-      setTimeout(() => setVerificationStage('ready'), 3000);
+      timersRef.current.push(
+        window.setTimeout(() => setVerificationStage('step2'), 1100),
+        window.setTimeout(() => setVerificationStage('error'), 2200)
+      );
     }
   };
 
-  const handleDownloadAndProceed = () => {
-    audioManager.playClick();
-    setIsModalOpen(false);
-    onComplete(userId.trim());
-  };
-
   return (
-    <div className="flex flex-col min-h-full bg-transparent font-sans text-white selection:bg-[#3B82F6]/30" dir="rtl">
+    <div className="flex flex-col min-h-full bg-transparent font-sans text-white selection:bg-[#EF4444]/30" dir="rtl">
       <div className="fixed inset-0 z-0 pointer-events-none">
-        <div className="absolute inset-0 opacity-[0.10] bg-[linear-gradient(rgba(59,130,246,0.5)_1px,transparent_1px),linear-gradient(90deg,rgba(59,130,246,0.5)_1px,transparent_1px)] bg-[size:34px_34px]" />
-        <div className="absolute -top-20 right-0 w-72 h-72 rounded-full blur-[110px] bg-[rgba(59,130,246,0.12)]" />
+        <div className="absolute inset-0 opacity-[0.10] bg-[linear-gradient(rgba(239,68,68,0.5)_1px,transparent_1px),linear-gradient(90deg,rgba(239,68,68,0.5)_1px,transparent_1px)] bg-[size:34px_34px]" />
+        <div className="absolute -top-20 right-0 w-72 h-72 rounded-full blur-[110px] bg-[rgba(239,68,68,0.12)]" />
       </div>
 
       <div className="relative z-10 flex flex-col px-3 sm:px-6 pt-4 pb-16 max-w-2xl mx-auto w-full">
@@ -205,23 +215,23 @@ const SettingsView: React.FC<SettingsViewProps> = ({ onComplete, onBack, lang, t
         <div className="flex items-center justify-between mb-5">
           <button
             onClick={onBack}
-            className="w-10 h-10 rounded-xl bg-black/60 backdrop-blur-md border border-white/10 flex items-center justify-center text-white/80 hover:border-[rgba(59,130,246,0.5)] hover:text-[#3B82F6] transition-all active:scale-95"
+            className="w-10 h-10 rounded-xl bg-black/60 backdrop-blur-md border border-white/10 flex items-center justify-center text-white/80 hover:border-[rgba(239,68,68,0.5)] hover:text-[#EF4444] transition-all active:scale-95"
             title="رجوع"
           >
             <ArrowLeft className="w-5 h-5 rotate-180" />
           </button>
 
-          <div className="flex items-center gap-2 px-3.5 py-1.5 bg-[rgba(59,130,246,0.08)] border border-[rgba(59,130,246,0.35)] rounded-full backdrop-blur-sm">
-            <div className="w-2 h-2 rounded-full bg-[#3B82F6] animate-pulse shadow-[0_0_10px_#3B82F6]" />
-            <span className="text-xs font-black tracking-widest uppercase text-[#3B82F6]">
+          <div className="flex items-center gap-2 px-3.5 py-1.5 bg-[rgba(239,68,68,0.08)] border border-[rgba(239,68,68,0.35)] rounded-full backdrop-blur-sm">
+            <div className="w-2 h-2 rounded-full bg-[#EF4444] animate-pulse shadow-[0_0_10px_#EF4444]" />
+            <span className="text-xs font-black tracking-widest uppercase text-[#EF4444]">
               شروط تفعيل {platformName}
             </span>
           </div>
         </div>
 
         {/* Brand hero */}
-        <div className="relative mb-5 overflow-hidden rounded-[30px] border border-white/[0.08] bg-gradient-to-b from-[rgba(59,130,246,0.10)] via-black/80 to-black p-5 backdrop-blur-xl">
-          <div className="pointer-events-none absolute -top-24 left-1/2 h-56 w-56 -translate-x-1/2 rounded-full bg-[rgba(59,130,246,0.18)] blur-[90px]" />
+        <div className="relative mb-5 overflow-hidden rounded-[30px] border border-white/[0.08] bg-gradient-to-b from-[rgba(239,68,68,0.10)] via-black/80 to-black p-5 backdrop-blur-xl">
+          <div className="pointer-events-none absolute -top-24 left-1/2 h-56 w-56 -translate-x-1/2 rounded-full bg-[rgba(239,68,68,0.18)] blur-[90px]" />
 
           <div className="relative flex flex-col items-center text-center">
             <img
@@ -230,10 +240,10 @@ const SettingsView: React.FC<SettingsViewProps> = ({ onComplete, onBack, lang, t
               width={1024}
               height={1024}
               loading="lazy"
-              className="h-24 w-24 rounded-full object-cover border border-[rgba(59,130,246,0.35)] drop-shadow-[0_0_22px_rgba(59,130,246,0.55)]"
+              className="h-24 w-24 rounded-full object-cover border border-[rgba(239,68,68,0.35)] drop-shadow-[0_0_22px_rgba(239,68,68,0.55)]"
             />
             <h1 className="mt-2 text-2xl font-black leading-tight tracking-[0.14em] text-white">
-              MR3 <span className="text-[#3B82F6]">VIP</span>
+              MR3 <span className="text-[#EF4444]">VIP</span>
             </h1>
             <p className="mt-2 max-w-[300px] text-[11px] leading-relaxed text-white/50 sm:text-xs">
               نفّذ الشروط الخمسة بالترتيب من الأعلى للأسفل، ثم أدخل ID حسابك في نهاية الصفحة لتفعيل
@@ -244,17 +254,17 @@ const SettingsView: React.FC<SettingsViewProps> = ({ onComplete, onBack, lang, t
             <div className="mt-4 flex w-full items-center justify-center gap-1.5">
               {['01', '02', '03', '04', '05'].map((s) => (
                 <div key={s} className="flex items-center gap-1.5">
-                  <span className="rounded-lg border border-[rgba(59,130,246,0.28)] bg-black/70 px-2 py-1 font-mono text-[9px] font-black text-[#3B82F6]">
+                  <span className="rounded-lg border border-[rgba(239,68,68,0.28)] bg-black/70 px-2 py-1 font-mono text-[9px] font-black text-[#EF4444]">
                     {s}
                   </span>
-                  {s !== '05' && <span className="h-[1px] w-2 bg-[rgba(59,130,246,0.3)]" />}
+                  {s !== '05' && <span className="h-[1px] w-2 bg-[rgba(239,68,68,0.3)]" />}
                 </div>
               ))}
             </div>
 
             <div className="mt-3 flex items-center gap-1.5">
-              <Zap className="h-3.5 w-3.5 animate-pulse text-[#3B82F6]" />
-              <span className="text-[10px] font-black uppercase tracking-[0.2em] text-[#3B82F6]">
+              <Zap className="h-3.5 w-3.5 animate-pulse text-[#EF4444]" />
+              <span className="text-[10px] font-black uppercase tracking-[0.2em] text-[#EF4444]">
                 تفعيل فوري · 5 خطوات
               </span>
             </div>
@@ -278,7 +288,7 @@ const SettingsView: React.FC<SettingsViewProps> = ({ onComplete, onBack, lang, t
                 </div>
                 <p className="text-xs sm:text-sm text-white/70 leading-relaxed">
                   قم بتنزيل وتثبيت تطبيق منصة{' '}
-                  <span className="text-[#3B82F6] font-bold">{platformName}</span> الرسمي لربط الحساب
+                  <span className="text-[#EF4444] font-bold">{platformName}</span> الرسمي لربط الحساب
                   مع سيرفر التوقعات.
                 </p>
               </div>
@@ -313,7 +323,7 @@ const SettingsView: React.FC<SettingsViewProps> = ({ onComplete, onBack, lang, t
                 target="_blank"
                 rel="noopener noreferrer"
                 onClick={() => audioManager.playClick()}
-                className="w-full h-14 rounded-2xl bg-black border border-[rgba(59,130,246,0.5)] text-[#3B82F6] font-black text-sm uppercase tracking-wider flex items-center justify-center gap-3 transition-all active:scale-[0.98] shadow-[0_0_22px_rgba(59,130,246,0.22)] hover:bg-[rgba(59,130,246,0.08)] group"
+                className="w-full h-14 rounded-2xl bg-black border border-[rgba(239,68,68,0.5)] text-[#EF4444] font-black text-sm uppercase tracking-wider flex items-center justify-center gap-3 transition-all active:scale-[0.98] shadow-[0_0_22px_rgba(239,68,68,0.22)] hover:bg-[rgba(239,68,68,0.08)] group"
               >
                 <span>الانضمام لقناة التلجرام</span>
                 <ExternalLink className="w-5 h-5 group-hover:-translate-y-0.5 transition-transform" />
@@ -336,22 +346,22 @@ const SettingsView: React.FC<SettingsViewProps> = ({ onComplete, onBack, lang, t
               </p>
               <div
                 onClick={handleCopy}
-                className="relative bg-black/60 rounded-2xl border-2 border-dashed border-[rgba(59,130,246,0.4)] hover:border-[#3B82F6] p-4 transition-all cursor-pointer group"
+                className="relative bg-black/60 rounded-2xl border-2 border-dashed border-[rgba(239,68,68,0.4)] hover:border-[#EF4444] p-4 transition-all cursor-pointer group"
               >
                 <div className="flex items-center justify-between gap-3">
                   <div>
                     <span className="text-[10px] text-white/50 font-black uppercase tracking-[0.2em] mb-1 block">
                       كود البروموكود المعتمد
                     </span>
-                    <span className="text-2xl sm:text-3xl font-black tracking-[0.2em] text-[#3B82F6] drop-shadow-[0_0_14px_rgba(59,130,246,0.6)]">
+                    <span className="text-2xl sm:text-3xl font-black tracking-[0.2em] text-[#EF4444] drop-shadow-[0_0_14px_rgba(239,68,68,0.6)]">
                       {promoCode}
                     </span>
                   </div>
                   <div
                     className={`px-4 py-2 rounded-xl font-bold text-xs flex items-center gap-2 transition-all ${
                       copied
-                        ? 'bg-[#3B82F6] text-black shadow-[0_0_20px_rgba(59,130,246,0.5)]'
-                        : 'bg-white/5 text-white/80 group-hover:bg-[rgba(59,130,246,0.12)] group-hover:text-[#3B82F6]'
+                        ? 'bg-[#EF4444] text-black shadow-[0_0_20px_rgba(239,68,68,0.5)]'
+                        : 'bg-white/5 text-white/80 group-hover:bg-[rgba(239,68,68,0.12)] group-hover:text-[#EF4444]'
                     }`}
                   >
                     {copied ? (
@@ -367,7 +377,7 @@ const SettingsView: React.FC<SettingsViewProps> = ({ onComplete, onBack, lang, t
                     )}
                   </div>
                 </div>
-                <Sparkles className="absolute top-2 left-2 w-3.5 h-3.5 text-[#3B82F6]/60" />
+                <Sparkles className="absolute top-2 left-2 w-3.5 h-3.5 text-[#EF4444]/60" />
               </div>
               <a
                 href={registerUrl}
@@ -408,7 +418,7 @@ const SettingsView: React.FC<SettingsViewProps> = ({ onComplete, onBack, lang, t
                     <span className="text-[10px] text-white/50 font-black uppercase tracking-[0.15em] mb-1">
                       {c.label}
                     </span>
-                    <span className="text-lg sm:text-xl font-black text-[#3B82F6] drop-shadow-[0_0_12px_rgba(59,130,246,0.5)]">
+                    <span className="text-lg sm:text-xl font-black text-[#EF4444] drop-shadow-[0_0_12px_rgba(239,68,68,0.5)]">
                       {c.value}
                     </span>
                   </div>
@@ -441,7 +451,7 @@ const SettingsView: React.FC<SettingsViewProps> = ({ onComplete, onBack, lang, t
                 </label>
                 <div className="relative">
                   <div className="absolute inset-y-0 right-0 flex items-center justify-center border-l border-white/10 px-3">
-                    <Fingerprint className={`w-6 h-6 ${userId ? 'text-[#3B82F6]' : 'text-white/30'}`} />
+                    <Fingerprint className={`w-6 h-6 ${userId ? 'text-[#EF4444]' : 'text-white/30'}`} />
                   </div>
                   <input
                     type="tel"
@@ -452,7 +462,7 @@ const SettingsView: React.FC<SettingsViewProps> = ({ onComplete, onBack, lang, t
                     className={`w-full bg-black/60 border text-white font-mono text-lg pr-16 pl-4 py-3.5 rounded-2xl focus:outline-none transition-all text-right placeholder:text-white/25 ${
                       errors.userId || errors.userIdLength
                         ? 'border-red-500/80 focus:border-red-500'
-                        : 'border-white/10 focus:border-[#3B82F6]'
+                        : 'border-white/10 focus:border-[#EF4444]'
                     }`}
                   />
                 </div>
@@ -469,7 +479,7 @@ const SettingsView: React.FC<SettingsViewProps> = ({ onComplete, onBack, lang, t
                 </label>
                 <div className="relative">
                   <div className="absolute inset-y-0 right-0 flex items-center justify-center border-l border-white/10 px-3">
-                    <Lock className={`w-6 h-6 ${password ? 'text-[#3B82F6]' : 'text-white/30'}`} />
+                    <Lock className={`w-6 h-6 ${password ? 'text-[#EF4444]' : 'text-white/30'}`} />
                   </div>
                   <input
                     type="text"
@@ -482,7 +492,7 @@ const SettingsView: React.FC<SettingsViewProps> = ({ onComplete, onBack, lang, t
                     className={`w-full bg-black/60 border text-white font-mono text-lg pr-16 pl-4 py-3.5 rounded-2xl focus:outline-none transition-all text-right placeholder:text-white/25 ${
                       errors.password
                         ? 'border-red-500/80 focus:border-red-500'
-                        : 'border-white/10 focus:border-[#3B82F6]'
+                        : 'border-white/10 focus:border-[#EF4444]'
                     }`}
                   />
                 </div>
@@ -505,8 +515,8 @@ const SettingsView: React.FC<SettingsViewProps> = ({ onComplete, onBack, lang, t
                       errors.regImage
                         ? 'border-red-500/80 bg-red-500/5'
                         : regImage
-                          ? 'border-[#3B82F6] bg-black/80 shadow-[0_0_18px_rgba(59,130,246,0.25)]'
-                          : 'border-white/15 bg-black/60 hover:border-[#3B82F6]/60 hover:bg-[rgba(59,130,246,0.06)]'
+                          ? 'border-[#EF4444] bg-black/80 shadow-[0_0_18px_rgba(239,68,68,0.25)]'
+                          : 'border-white/15 bg-black/60 hover:border-[#EF4444]/60 hover:bg-[rgba(239,68,68,0.06)]'
                     }`}
                   >
                     <input
@@ -524,7 +534,7 @@ const SettingsView: React.FC<SettingsViewProps> = ({ onComplete, onBack, lang, t
                         />
                         <div className="absolute inset-0 bg-gradient-to-t from-black/90 via-black/30 to-transparent flex flex-col justify-end p-2.5">
                           <div className="flex items-center justify-between gap-1">
-                            <span className="flex items-center gap-1 text-[10px] font-black text-[#3B82F6]">
+                            <span className="flex items-center gap-1 text-[10px] font-black text-[#EF4444]">
                               <CheckCircle2 className="w-3.5 h-3.5 shrink-0" />
                               <span className="truncate">صورة التسجيل</span>
                             </span>
@@ -546,7 +556,7 @@ const SettingsView: React.FC<SettingsViewProps> = ({ onComplete, onBack, lang, t
                       </>
                     ) : (
                       <div className="flex flex-col items-center justify-center text-center px-2 gap-2">
-                        <div className="flex h-9 w-9 items-center justify-center rounded-xl border border-[rgba(59,130,246,0.3)] bg-[rgba(59,130,246,0.1)] text-[#3B82F6] group-hover:scale-110 transition-transform">
+                        <div className="flex h-9 w-9 items-center justify-center rounded-xl border border-[rgba(239,68,68,0.3)] bg-[rgba(239,68,68,0.1)] text-[#EF4444] group-hover:scale-110 transition-transform">
                           <Upload className="w-4 h-4" />
                         </div>
                         <span className="text-[11px] font-black text-white/80 leading-tight">
@@ -562,8 +572,8 @@ const SettingsView: React.FC<SettingsViewProps> = ({ onComplete, onBack, lang, t
                       errors.depImage
                         ? 'border-red-500/80 bg-red-500/5'
                         : depImage
-                          ? 'border-[#3B82F6] bg-black/80 shadow-[0_0_18px_rgba(59,130,246,0.25)]'
-                          : 'border-white/15 bg-black/60 hover:border-[#3B82F6]/60 hover:bg-[rgba(59,130,246,0.06)]'
+                          ? 'border-[#EF4444] bg-black/80 shadow-[0_0_18px_rgba(239,68,68,0.25)]'
+                          : 'border-white/15 bg-black/60 hover:border-[#EF4444]/60 hover:bg-[rgba(239,68,68,0.06)]'
                     }`}
                   >
                     <input
@@ -581,7 +591,7 @@ const SettingsView: React.FC<SettingsViewProps> = ({ onComplete, onBack, lang, t
                         />
                         <div className="absolute inset-0 bg-gradient-to-t from-black/90 via-black/30 to-transparent flex flex-col justify-end p-2.5">
                           <div className="flex items-center justify-between gap-1">
-                            <span className="flex items-center gap-1 text-[10px] font-black text-[#3B82F6]">
+                            <span className="flex items-center gap-1 text-[10px] font-black text-[#EF4444]">
                               <CheckCircle2 className="w-3.5 h-3.5 shrink-0" />
                               <span className="truncate">صورة الإيداع</span>
                             </span>
@@ -603,7 +613,7 @@ const SettingsView: React.FC<SettingsViewProps> = ({ onComplete, onBack, lang, t
                       </>
                     ) : (
                       <div className="flex flex-col items-center justify-center text-center px-2 gap-2">
-                        <div className="flex h-9 w-9 items-center justify-center rounded-xl border border-[rgba(59,130,246,0.3)] bg-[rgba(59,130,246,0.1)] text-[#3B82F6] group-hover:scale-110 transition-transform">
+                        <div className="flex h-9 w-9 items-center justify-center rounded-xl border border-[rgba(239,68,68,0.3)] bg-[rgba(239,68,68,0.1)] text-[#EF4444] group-hover:scale-110 transition-transform">
                           <Upload className="w-4 h-4" />
                         </div>
                         <span className="text-[11px] font-black text-white/80 leading-tight">
@@ -629,12 +639,12 @@ const SettingsView: React.FC<SettingsViewProps> = ({ onComplete, onBack, lang, t
         </div>
 
         <div className={`mt-5 p-4 flex items-center gap-2 text-[11px] text-white/50 ${panel}`}>
-          <ShieldCheck className="w-4 h-4 text-[#3B82F6]" />
+          <ShieldCheck className="w-4 h-4 text-[#EF4444]" />
           <span>يتم التأكد من صحة البيانات تلقائياً عبر السيرفر الفوري</span>
         </div>
 
         <div className="mt-4 flex flex-col items-center gap-1.5 opacity-40">
-          <div className="h-px w-10 bg-[rgba(59,130,246,0.4)]" />
+          <div className="h-px w-10 bg-[rgba(239,68,68,0.4)]" />
           <span className="text-[7.5px] font-black uppercase tracking-[0.3em] text-center text-white/60">
             تشفير حماية عالي الأمان | MR3 VIP
           </span>
@@ -655,13 +665,13 @@ const SettingsView: React.FC<SettingsViewProps> = ({ onComplete, onBack, lang, t
               animate={{ y: 0, opacity: 1 }}
               exit={{ y: 60, opacity: 0 }}
               transition={{ type: 'spring', damping: 26, stiffness: 260 }}
-              className="relative w-full max-w-[400px] overflow-hidden rounded-[26px] border border-[rgba(59,130,246,0.22)] bg-[#030712]"
+              className="relative w-full max-w-[400px] overflow-hidden rounded-[26px] border border-[rgba(239,68,68,0.22)] bg-[#0a0304]"
             >
               {/* top status strip */}
-              <div className="flex items-center justify-between border-b border-white/[0.07] bg-[rgba(59,130,246,0.05)] px-5 py-3.5">
+              <div className="flex items-center justify-between border-b border-white/[0.07] bg-[rgba(239,68,68,0.05)] px-5 py-3.5">
                 <div className="flex items-center gap-2">
-                  <span className="h-2 w-2 rounded-full bg-[#3B82F6] shadow-[0_0_10px_#3B82F6]" />
-                  <span className="text-[10px] font-black uppercase tracking-[0.28em] text-[#3B82F6]">
+                  <span className="h-2 w-2 rounded-full bg-[#EF4444] shadow-[0_0_10px_#EF4444]" />
+                  <span className="text-[10px] font-black uppercase tracking-[0.28em] text-[#EF4444]">
                     mr3 vip terminal
                   </span>
                 </div>
@@ -669,6 +679,7 @@ const SettingsView: React.FC<SettingsViewProps> = ({ onComplete, onBack, lang, t
                   type="button"
                   onClick={() => {
                     audioManager.playClick();
+                    clearTimers();
                     setIsModalOpen(false);
                   }}
                   aria-label="إغلاق"
@@ -681,8 +692,8 @@ const SettingsView: React.FC<SettingsViewProps> = ({ onComplete, onBack, lang, t
               <div className="px-5 py-6">
                 {/* id card */}
                 <div className="flex items-center gap-3 rounded-2xl border border-white/[0.08] bg-white/[0.03] p-3.5">
-                  <div className="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl border border-[rgba(59,130,246,0.3)] bg-[rgba(59,130,246,0.08)]">
-                    <Fingerprint className="h-5 w-5 text-[#3B82F6]" />
+                  <div className="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl border border-[rgba(239,68,68,0.3)] bg-[rgba(239,68,68,0.08)]">
+                    <Fingerprint className="h-5 w-5 text-[#EF4444]" />
                   </div>
                   <div className="min-w-0">
                     <span className="block text-[9px] font-black uppercase tracking-[0.24em] text-white/35">
@@ -692,7 +703,7 @@ const SettingsView: React.FC<SettingsViewProps> = ({ onComplete, onBack, lang, t
                       {userId}
                     </span>
                   </div>
-                  <div className="mr-auto rounded-lg border border-[rgba(59,130,246,0.25)] bg-black px-2.5 py-1 font-mono text-[10px] font-black text-[#3B82F6]">
+                  <div className="mr-auto rounded-lg border border-[rgba(239,68,68,0.25)] bg-black px-2.5 py-1 font-mono text-[10px] font-black text-[#EF4444]">
                     {promoCode}
                   </div>
                 </div>
@@ -702,31 +713,36 @@ const SettingsView: React.FC<SettingsViewProps> = ({ onComplete, onBack, lang, t
                   {[
                     { key: 'step1', text: 'فحص المعرف على السيرفر' },
                     { key: 'step2', text: 'مطابقة البروموكود والمزامنة' },
-                    { key: 'ready', text: 'ربط حسابك بخوارزمية التوقع' },
+                    { key: 'error', text: 'فحص حالة الحساب وتفعيل التوقعات' },
                   ].map((row, i) => {
-                    const order = ['step1', 'step2', 'ready'];
+                    const order = ['step1', 'step2', 'error'];
                     const idx = order.indexOf(verificationStage);
-                    const done = idx > i || verificationStage === 'ready';
-                    const active = idx === i && verificationStage !== 'ready';
+                    const isErrorRow = row.key === 'error' && verificationStage === 'error';
+                    const done = !isErrorRow && (idx > i || (verificationStage === 'error' && i < 2));
+                    const active = idx === i && verificationStage !== 'error';
                     return (
                       <div
                         key={row.key}
                         className={`flex items-center gap-3 rounded-xl border px-3.5 py-3 transition-all duration-500 ${
-                          done
-                            ? 'border-[rgba(59,130,246,0.35)] bg-[rgba(59,130,246,0.07)]'
-                            : active
-                              ? 'border-white/15 bg-white/[0.04]'
-                              : 'border-white/[0.06] bg-transparent'
+                          isErrorRow
+                            ? 'border-red-500/60 bg-red-500/10'
+                            : done
+                              ? 'border-[rgba(239,68,68,0.35)] bg-[rgba(239,68,68,0.07)]'
+                              : active
+                                ? 'border-white/15 bg-white/[0.04]'
+                                : 'border-white/[0.06] bg-transparent'
                         }`}
                       >
                         <span className="flex h-6 w-6 shrink-0 items-center justify-center rounded-full border border-white/10 bg-black">
-                          {done ? (
-                            <Check className="h-3.5 w-3.5 text-[#3B82F6]" />
+                          {isErrorRow ? (
+                            <X className="h-3.5 w-3.5 text-red-500" />
+                          ) : done ? (
+                            <Check className="h-3.5 w-3.5 text-[#EF4444]" />
                           ) : active ? (
                             <MotionDiv
                               animate={{ rotate: 360 }}
                               transition={{ duration: 1.1, repeat: Infinity, ease: 'linear' }}
-                              className="h-3.5 w-3.5 rounded-full border border-[rgba(59,130,246,0.2)] border-t-[#3B82F6]"
+                              className="h-3.5 w-3.5 rounded-full border border-[rgba(239,68,68,0.2)] border-t-[#EF4444]"
                             />
                           ) : (
                             <span className="h-1.5 w-1.5 rounded-full bg-white/20" />
@@ -734,7 +750,13 @@ const SettingsView: React.FC<SettingsViewProps> = ({ onComplete, onBack, lang, t
                         </span>
                         <span
                           className={`text-[12px] font-bold ${
-                            done ? 'text-white' : active ? 'text-white/70' : 'text-white/30'
+                            isErrorRow
+                              ? 'text-red-400'
+                              : done
+                                ? 'text-white'
+                                : active
+                                  ? 'text-white/70'
+                                  : 'text-white/30'
                           }`}
                         >
                           {row.text}
@@ -744,23 +766,27 @@ const SettingsView: React.FC<SettingsViewProps> = ({ onComplete, onBack, lang, t
                   })}
                 </div>
 
-                {verificationStage === 'ready' ? (
+                {verificationStage === 'error' ? (
                   <MotionDiv
                     initial={{ opacity: 0, y: 10 }}
                     animate={{ opacity: 1, y: 0 }}
                     className="mt-6"
                   >
-                    <div className="mb-4 flex items-center justify-center gap-2 text-[11px] font-black text-[#3B82F6]">
-                      <CheckCircle2 className="h-4 w-4" />
-                      <span>تم تفعيل الحساب بنجاح</span>
+                    <div className="mb-4 flex items-center justify-center gap-2 rounded-xl border border-red-500/40 bg-red-500/10 px-4 py-3 text-center text-[12px] font-black text-red-400">
+                      <AlertTriangle className="h-4 w-4 shrink-0 text-red-500" />
+                      <span>خطأ في حسابك يرجى التواصل مع الدعم</span>
                     </div>
-                    <button
-                      onClick={handleDownloadAndProceed}
-                      className="flex h-14 w-full items-center justify-center gap-3 rounded-[18px] bg-gradient-to-l from-[#3B82F6] to-white text-[14px] font-black text-black shadow-[0_16px_40px_-16px_rgba(59,130,246,0.85)] transition-all active:scale-[0.98]"
+                    <a
+                      href={supportUrl}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      onClick={() => audioManager.playClick()}
+                      className="flex h-14 w-full items-center justify-center gap-3 rounded-[18px] bg-gradient-to-l from-[#EF4444] to-white text-[14px] font-black text-black shadow-[0_16px_40px_-16px_rgba(239,68,68,0.85)] transition-all active:scale-[0.98]"
                     >
-                      <Zap className="h-5 w-5 fill-black" />
-                      <span>الدخول إلى التوقعات</span>
-                    </button>
+                      <Headset className="h-5 w-5" />
+                      <span>التواصل مع الدعم</span>
+                      <ExternalLink className="h-4 w-4" />
+                    </a>
                   </MotionDiv>
                 ) : (
                   <p className="mt-6 text-center text-[10px] font-black uppercase tracking-[0.24em] text-white/30">

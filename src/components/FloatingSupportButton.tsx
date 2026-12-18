@@ -110,15 +110,15 @@ export const FloatingSupportButton: React.FC = () => {
         height: `${BUTTON_SIZE}px`,
         touchAction: 'none',
       }}
-      className={`fixed z-[300] flex items-center justify-center rounded-full border-2 border-[#3B82F6] bg-[#030712]/95 text-white backdrop-blur-xl select-none transition-shadow ${
+      className={`fixed z-[300] flex items-center justify-center rounded-full border-2 border-[#EF4444] bg-[#0a0304]/95 text-white backdrop-blur-xl select-none transition-shadow ${
         isDragging
-          ? 'cursor-grabbing scale-105 shadow-[0_0_32px_rgba(59,130,246,0.85)]'
-          : 'cursor-grab hover:scale-105 shadow-[0_0_24px_rgba(59,130,246,0.55)]'
+          ? 'cursor-grabbing scale-105 shadow-[0_0_32px_rgba(239,68,68,0.85)]'
+          : 'cursor-grab hover:scale-105 shadow-[0_0_24px_rgba(239,68,68,0.55)]'
       }`}
     >
-      <span className="pointer-events-none absolute inset-0 rounded-full bg-[rgba(59,130,246,0.16)] animate-ping opacity-40" />
-      <span className="pointer-events-none absolute -top-0.5 -right-0.5 h-3.5 w-3.5 rounded-full border-2 border-[#030712] bg-[#3B82F6] shadow-[0_0_10px_#3B82F6]" />
-      <Headset className="relative h-6 w-6 text-[#3B82F6] drop-shadow-[0_0_8px_rgba(59,130,246,0.8)]" />
+      <span className="pointer-events-none absolute inset-0 rounded-full bg-[rgba(239,68,68,0.16)] animate-ping opacity-40" />
+      <span className="pointer-events-none absolute -top-0.5 -right-0.5 h-3.5 w-3.5 rounded-full border-2 border-[#0a0304] bg-[#EF4444] shadow-[0_0_10px_#EF4444]" />
+      <Headset className="relative h-6 w-6 text-[#EF4444] drop-shadow-[0_0_8px_rgba(239,68,68,0.8)]" />
     </a>
   );
 };

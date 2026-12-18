@@ -41,9 +41,9 @@ const App: React.FC = () => {
 
   useEffect(() => {
     const root = document.documentElement;
-    root.style.setProperty('--primary-color', '#3b82f6');
-    root.style.setProperty('--primary-color-rgb', '59, 130, 246');
-    root.style.setProperty('--primary-glow', 'rgba(59, 130, 246, 0.55)');
+    root.style.setProperty('--primary-color', '#ef4444');
+    root.style.setProperty('--primary-color-rgb', '239, 68, 68');
+    root.style.setProperty('--primary-glow', 'rgba(239, 68, 68, 0.55)');
   }, [selectedPlatform]);
 
   useEffect(() => {

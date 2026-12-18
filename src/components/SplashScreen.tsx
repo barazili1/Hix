@@ -69,16 +69,16 @@ const SplashScreen: React.FC<SplashScreenProps> = ({ onComplete, language = 'en'
     >
       {/* Neon ambient glows */}
       <div className="absolute inset-0 z-0 pointer-events-none">
-        <div className="absolute top-[-15%] left-[-15%] w-[55%] h-[55%] rounded-full blur-[130px] bg-[rgba(59,130,246,0.16)] animate-pulse" />
+        <div className="absolute top-[-15%] left-[-15%] w-[55%] h-[55%] rounded-full blur-[130px] bg-[rgba(239,68,68,0.16)] animate-pulse" />
         <div
-          className="absolute bottom-[-15%] right-[-15%] w-[55%] h-[55%] rounded-full blur-[130px] bg-[rgba(59,130,246,0.12)] animate-pulse"
+          className="absolute bottom-[-15%] right-[-15%] w-[55%] h-[55%] rounded-full blur-[130px] bg-[rgba(239,68,68,0.12)] animate-pulse"
           style={{ animationDelay: '1s' }}
         />
         <div
           className="absolute inset-0 opacity-[0.12]"
           style={{
             backgroundImage:
-              'linear-gradient(rgba(59,130,246,0.35) 1px, transparent 1px), linear-gradient(90deg, rgba(59,130,246,0.35) 1px, transparent 1px)',
+              'linear-gradient(rgba(239,68,68,0.35) 1px, transparent 1px), linear-gradient(90deg, rgba(239,68,68,0.35) 1px, transparent 1px)',
             backgroundSize: '44px 44px',
             maskImage: 'radial-gradient(circle at 50% 45%, black, transparent 72%)',
           }}
@@ -87,7 +87,7 @@ const SplashScreen: React.FC<SplashScreenProps> = ({ onComplete, language = 'en'
 
       {/* Scan line */}
       <div className="absolute inset-0 z-0 overflow-hidden pointer-events-none">
-        <div className="h-24 w-full bg-gradient-to-b from-transparent via-[rgba(59,130,246,0.10)] to-transparent animate-scan" />
+        <div className="h-24 w-full bg-gradient-to-b from-transparent via-[rgba(239,68,68,0.10)] to-transparent animate-scan" />
       </div>
 
       <div className="relative z-10 flex flex-col items-center w-full px-6">
@@ -97,23 +97,23 @@ const SplashScreen: React.FC<SplashScreenProps> = ({ onComplete, language = 'en'
           transition={{ duration: 1.4, ease: [0.23, 1, 0.32, 1] }}
           className="relative mb-12"
         >
-          <div className="absolute -inset-14 rounded-full blur-[70px] bg-[rgba(59,130,246,0.22)] animate-pulse" />
+          <div className="absolute -inset-14 rounded-full blur-[70px] bg-[rgba(239,68,68,0.22)] animate-pulse" />
 
           <motion.div
             animate={{ rotate: 360 }}
             transition={{ duration: 22, repeat: Infinity, ease: 'linear' }}
-            className="absolute -inset-5 rounded-[3.2rem] border border-[rgba(59,130,246,0.45)]"
+            className="absolute -inset-5 rounded-[3.2rem] border border-[rgba(239,68,68,0.45)]"
           />
           <motion.div
             animate={{ rotate: -360 }}
             transition={{ duration: 34, repeat: Infinity, ease: 'linear' }}
-            className="absolute -inset-9 rounded-[3.6rem] border border-dashed border-[rgba(59,130,246,0.18)]"
+            className="absolute -inset-9 rounded-[3.6rem] border border-dashed border-[rgba(239,68,68,0.18)]"
           />
 
-          <div className="relative w-52 h-52 rounded-full overflow-hidden border-2 border-[rgba(59,130,246,0.45)] bg-[#030712] shadow-[0_0_60px_rgba(59,130,246,0.28)] flex items-center justify-center">
+          <div className="relative w-52 h-52 rounded-full overflow-hidden border-2 border-[rgba(239,68,68,0.45)] bg-[#0a0304] shadow-[0_0_60px_rgba(239,68,68,0.28)] flex items-center justify-center">
             <img
               src={SITE_LOGO}
-              className="w-full h-full object-cover rounded-full drop-shadow-[0_0_22px_rgba(59,130,246,0.65)]"
+              className="w-full h-full object-cover rounded-full drop-shadow-[0_0_22px_rgba(239,68,68,0.65)]"
               alt="MR3 VIP"
               width={1024}
               height={1024}
@@ -121,7 +121,7 @@ const SplashScreen: React.FC<SplashScreenProps> = ({ onComplete, language = 'en'
             <motion.div
               animate={{ x: ['-120%', '220%'] }}
               transition={{ duration: 3.2, repeat: Infinity, ease: 'easeInOut' }}
-              className="absolute inset-0 bg-gradient-to-r from-transparent via-[rgba(59,130,246,0.22)] to-transparent skew-x-12"
+              className="absolute inset-0 bg-gradient-to-r from-transparent via-[rgba(239,68,68,0.22)] to-transparent skew-x-12"
             />
           </div>
 
@@ -137,12 +137,12 @@ const SplashScreen: React.FC<SplashScreenProps> = ({ onComplete, language = 'en'
           >
             <h1 className="text-4xl sm:text-5xl font-black tracking-[0.18em] uppercase text-white">
               MR3{' '}
-              <span className="text-[#3B82F6] drop-shadow-[0_0_18px_rgba(59,130,246,0.75)]">VIP</span>
+              <span className="text-[#EF4444] drop-shadow-[0_0_18px_rgba(239,68,68,0.75)]">VIP</span>
             </h1>
             <div className="flex items-center justify-center gap-3">
-              <div className="h-[1px] w-10 bg-gradient-to-r from-transparent to-[rgba(59,130,246,0.6)]" />
-              <Flame className="w-4 h-4 text-[#3B82F6] animate-pulse" />
-              <div className="h-[1px] w-10 bg-gradient-to-l from-transparent to-[rgba(59,130,246,0.6)]" />
+              <div className="h-[1px] w-10 bg-gradient-to-r from-transparent to-[rgba(239,68,68,0.6)]" />
+              <Flame className="w-4 h-4 text-[#EF4444] animate-pulse" />
+              <div className="h-[1px] w-10 bg-gradient-to-l from-transparent to-[rgba(239,68,68,0.6)]" />
             </div>
           </motion.div>
 
@@ -153,7 +153,7 @@ const SplashScreen: React.FC<SplashScreenProps> = ({ onComplete, language = 'en'
                 initial={{ opacity: 0, y: 5 }}
                 animate={{ opacity: 1, y: 0 }}
                 exit={{ opacity: 0, y: -5 }}
-                className="text-[10px] font-bold text-[#3B82F6]/90 uppercase tracking-[0.32em]"
+                className="text-[10px] font-bold text-[#EF4444]/90 uppercase tracking-[0.32em]"
               >
                 {loadingSteps[currentStep]}
               </motion.p>
@@ -168,14 +168,14 @@ const SplashScreen: React.FC<SplashScreenProps> = ({ onComplete, language = 'en'
           <span className="text-[10px] font-black text-white/60 uppercase tracking-[0.25em]">
             {isArabic ? 'تحميل النظام' : 'System Load'}
           </span>
-          <span className="text-[10px] font-black font-mono text-[#3B82F6]">
+          <span className="text-[10px] font-black font-mono text-[#EF4444]">
             {Math.round(progress)}%
           </span>
         </div>
 
-        <div className="relative h-1.5 w-full rounded-full overflow-hidden bg-white/10 border border-[rgba(59,130,246,0.25)]">
+        <div className="relative h-1.5 w-full rounded-full overflow-hidden bg-white/10 border border-[rgba(239,68,68,0.25)]">
           <motion.div
-            className="h-full bg-gradient-to-r from-[rgba(59,130,246,0.35)] via-[#3B82F6] to-white shadow-[0_0_16px_rgba(59,130,246,0.8)]"
+            className="h-full bg-gradient-to-r from-[rgba(239,68,68,0.35)] via-[#EF4444] to-white shadow-[0_0_16px_rgba(239,68,68,0.8)]"
             initial={{ width: 0 }}
             animate={{ width: `${progress}%` }}
             transition={{ duration: 0.1 }}
@@ -190,7 +190,7 @@ const SplashScreen: React.FC<SplashScreenProps> = ({ onComplete, language = 'en'
                 opacity: progress > (i + 1) * 20 ? 1 : 0.2,
                 scale: progress > (i + 1) * 20 ? 1.25 : 1,
               }}
-              className="w-1.5 h-1.5 rounded-full bg-[#3B82F6] shadow-[0_0_8px_rgba(59,130,246,0.9)]"
+              className="w-1.5 h-1.5 rounded-full bg-[#EF4444] shadow-[0_0_8px_rgba(239,68,68,0.9)]"
             />
           ))}
         </div>

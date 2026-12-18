@@ -53,9 +53,9 @@ export const GameSelection: React.FC<GameSelectionProps> = ({
           initial={{ scale: 0.94, opacity: 0, y: 24 }}
           animate={{ scale: 1, opacity: 1, y: 0 }}
           transition={{ type: 'spring', damping: 22, stiffness: 240 }}
-          className="relative w-full max-w-[380px] overflow-hidden rounded-[30px] border border-white/[0.09] bg-gradient-to-b from-[rgba(59,130,246,0.09)] via-black/90 to-black p-6 shadow-[0_40px_100px_-30px_rgba(59,130,246,0.35)]"
+          className="relative w-full max-w-[380px] overflow-hidden rounded-[30px] border border-white/[0.09] bg-gradient-to-b from-[rgba(239,68,68,0.09)] via-black/90 to-black p-6 shadow-[0_40px_100px_-30px_rgba(239,68,68,0.35)]"
         >
-          <div className="pointer-events-none absolute -top-24 left-1/2 h-48 w-48 -translate-x-1/2 rounded-full bg-[rgba(59,130,246,0.20)] blur-[80px]" />
+          <div className="pointer-events-none absolute -top-24 left-1/2 h-48 w-48 -translate-x-1/2 rounded-full bg-[rgba(239,68,68,0.20)] blur-[80px]" />
 
           <button
             onClick={onBack}
@@ -67,9 +67,9 @@ export const GameSelection: React.FC<GameSelectionProps> = ({
 
           {/* header */}
           <div className="relative flex flex-col items-center text-center">
-            <div className="flex items-center gap-1.5 rounded-full border border-[rgba(59,130,246,0.25)] bg-[rgba(59,130,246,0.07)] px-3 py-1">
-              <Snowflake className="h-3 w-3 text-[#3B82F6]" />
-              <span className="text-[9px] font-black uppercase tracking-[0.2em] text-[#3B82F6]">
+            <div className="flex items-center gap-1.5 rounded-full border border-[rgba(239,68,68,0.25)] bg-[rgba(239,68,68,0.07)] px-3 py-1">
+              <Snowflake className="h-3 w-3 text-[#EF4444]" />
+              <span className="text-[9px] font-black uppercase tracking-[0.2em] text-[#EF4444]">
                 {platformName} VIP
               </span>
             </div>
@@ -89,17 +89,17 @@ export const GameSelection: React.FC<GameSelectionProps> = ({
                 transition={{ delay: 0.1 + idx * 0.08 }}
                 whileTap={{ scale: 0.97 }}
                 onClick={() => onSelectGame(g.id)}
-                className="group flex cursor-pointer items-center gap-4 rounded-3xl border border-white/[0.07] bg-white/[0.02] p-4 transition-all duration-300 hover:border-[rgba(59,130,246,0.5)] hover:bg-[rgba(59,130,246,0.06)]"
+                className="group flex cursor-pointer items-center gap-4 rounded-3xl border border-white/[0.07] bg-white/[0.02] p-4 transition-all duration-300 hover:border-[rgba(239,68,68,0.5)] hover:bg-[rgba(239,68,68,0.06)]"
               >
-                <div className="relative h-16 w-16 shrink-0 rounded-full border-2 border-[rgba(59,130,246,0.45)] bg-black overflow-hidden flex items-center justify-center shadow-[0_0_18px_rgba(59,130,246,0.3)]">
-                  <div className="absolute inset-0 rounded-full bg-[rgba(59,130,246,0.14)] blur-md" />
+                <div className="relative h-16 w-16 shrink-0 rounded-full border-2 border-[rgba(239,68,68,0.45)] bg-black overflow-hidden flex items-center justify-center shadow-[0_0_18px_rgba(239,68,68,0.3)]">
+                  <div className="absolute inset-0 rounded-full bg-[rgba(239,68,68,0.14)] blur-md" />
                   <img
                     src={g.img}
                     alt={g.title}
                     loading="lazy"
                     width={512}
                     height={512}
-                    className="relative h-full w-full object-contain rounded-full p-1 drop-shadow-[0_0_14px_rgba(59,130,246,0.5)] transition-transform group-hover:scale-110"
+                    className="relative h-full w-full object-contain rounded-full p-1 drop-shadow-[0_0_14px_rgba(239,68,68,0.5)] transition-transform group-hover:scale-110"
                   />
                 </div>
                 <div className="min-w-0 flex-1">
@@ -107,10 +107,10 @@ export const GameSelection: React.FC<GameSelectionProps> = ({
                   <p className="mt-0.5 text-[10px] font-black uppercase tracking-widest text-white/30">{g.sub}</p>
                   <div className="mt-1.5 flex items-baseline gap-1.5">
                     <span className="text-[9px] font-black uppercase tracking-widest text-white/30">دقة</span>
-                    <span className="text-[12px] font-black text-[#3B82F6]">{g.accuracy}</span>
+                    <span className="text-[12px] font-black text-[#EF4444]">{g.accuracy}</span>
                   </div>
                 </div>
-                <ChevronLeft className="h-5 w-5 shrink-0 text-white/20 transition-all group-hover:-translate-x-1 group-hover:text-[#3B82F6]" />
+                <ChevronLeft className="h-5 w-5 shrink-0 text-white/20 transition-all group-hover:-translate-x-1 group-hover:text-[#EF4444]" />
               </MotionDiv>
             ))}
           </div>

@@ -205,7 +205,7 @@ export const AppleGame: React.FC<AppleGameProps> = ({ onBack, language, userId }
       className="relative flex min-h-full select-none flex-col font-sans text-white"
     >
       <div className="pointer-events-none fixed inset-0 z-0">
-        <div className="absolute top-24 left-1/2 h-80 w-80 -translate-x-1/2 rounded-full bg-[rgba(59,130,246,0.08)] blur-[130px]" />
+        <div className="absolute top-24 left-1/2 h-80 w-80 -translate-x-1/2 rounded-full bg-[rgba(239,68,68,0.08)] blur-[130px]" />
       </div>
 
       <div className="relative z-10 mx-auto flex w-full max-w-md flex-col px-6 pt-7 pb-12">
@@ -214,21 +214,21 @@ export const AppleGame: React.FC<AppleGameProps> = ({ onBack, language, userId }
           <button
             onClick={onBack}
             aria-label={language === 'ar' ? 'رجوع' : 'Back'}
-            className="flex h-10 w-10 items-center justify-center rounded-2xl border border-white/[0.08] bg-white/[0.03] backdrop-blur-md transition-all hover:border-[rgba(59,130,246,0.4)] hover:text-[#3B82F6] active:scale-95"
+            className="flex h-10 w-10 items-center justify-center rounded-2xl border border-white/[0.08] bg-white/[0.03] backdrop-blur-md transition-all hover:border-[rgba(239,68,68,0.4)] hover:text-[#EF4444] active:scale-95"
           >
             <ArrowLeft className="h-4 w-4 rotate-180" />
           </button>
 
           <div className="flex items-center gap-2">
             <div className="flex items-center gap-1.5 rounded-full border border-white/[0.08] bg-white/[0.03] px-3 py-1.5">
-              <Users className="h-3 w-3 text-[#3B82F6]" />
+              <Users className="h-3 w-3 text-[#EF4444]" />
               <span className="font-mono text-[11px] font-black tabular-nums text-white/70">
                 {onlineUsersCount}
               </span>
             </div>
-            <div className="flex items-center gap-1.5 rounded-full border border-[rgba(59,130,246,0.25)] bg-[rgba(59,130,246,0.07)] px-3 py-1.5">
-              <Snowflake className="h-3 w-3 animate-pulse text-[#3B82F6]" />
-              <span className="text-[10px] font-black tracking-widest text-[#3B82F6]">
+            <div className="flex items-center gap-1.5 rounded-full border border-[rgba(239,68,68,0.25)] bg-[rgba(239,68,68,0.07)] px-3 py-1.5">
+              <Snowflake className="h-3 w-3 animate-pulse text-[#EF4444]" />
+              <span className="text-[10px] font-black tracking-widest text-[#EF4444]">
                 {language === 'ar' ? 'نشط' : 'LIVE'}
               </span>
             </div>
@@ -237,15 +237,15 @@ export const AppleGame: React.FC<AppleGameProps> = ({ onBack, language, userId }
 
         {/* Title */}
         <div className="mt-7 flex items-center gap-4 rounded-[24px] border border-white/[0.08] bg-white/[0.02] p-4 backdrop-blur-md">
-          <div className="relative flex h-16 w-16 shrink-0 items-center justify-center rounded-full border-2 border-[rgba(59,130,246,0.5)] bg-black overflow-hidden shadow-[0_0_20px_rgba(59,130,246,0.35)]">
-            <div className="absolute inset-0 rounded-full bg-[rgba(59,130,246,0.15)] blur-md" />
+          <div className="relative flex h-16 w-16 shrink-0 items-center justify-center rounded-full border-2 border-[rgba(239,68,68,0.5)] bg-black overflow-hidden shadow-[0_0_20px_rgba(239,68,68,0.35)]">
+            <div className="absolute inset-0 rounded-full bg-[rgba(239,68,68,0.15)] blur-md" />
             <img
               src={appleLogo}
               alt={language === 'ar' ? 'تفاحة الحظ' : 'Apple'}
               loading="lazy"
               width={512}
               height={512}
-              className="relative h-full w-full object-contain rounded-full p-1 drop-shadow-[0_0_14px_rgba(59,130,246,0.6)]"
+              className="relative h-full w-full object-contain rounded-full p-1 drop-shadow-[0_0_14px_rgba(239,68,68,0.6)]"
             />
           </div>
           <div className="min-w-0">
@@ -257,8 +257,8 @@ export const AppleGame: React.FC<AppleGameProps> = ({ onBack, language, userId }
                 ? 'اكتشف التفاحة السليمة بدقة ٩٩٪ لكل مستوى'
                 : 'Find the safe apple with 99% accuracy per level'}
             </p>
-            <div className="mt-2 inline-flex items-center gap-1.5 rounded-lg border border-[rgba(59,130,246,0.25)] bg-[rgba(59,130,246,0.07)] px-2 py-0.5">
-              <span className="font-mono text-[10px] font-black text-[#3B82F6]">
+            <div className="mt-2 inline-flex items-center gap-1.5 rounded-lg border border-[rgba(239,68,68,0.25)] bg-[rgba(239,68,68,0.07)] px-2 py-0.5">
+              <span className="font-mono text-[10px] font-black text-[#EF4444]">
                 {language === 'ar' ? `المستوى ${activeOddIndex + 1}/10` : `LVL ${activeOddIndex + 1}/10`}
               </span>
             </div>
@@ -278,7 +278,7 @@ export const AppleGame: React.FC<AppleGameProps> = ({ onBack, language, userId }
                   key={item.value}
                   className={`shrink-0 rounded-xl border px-3.5 py-1.5 text-[11px] font-black transition-all duration-300 ${
                     isActive
-                      ? 'border-[rgba(59,130,246,0.6)] bg-[rgba(59,130,246,0.10)] text-[#3B82F6] shadow-[0_0_22px_-6px_rgba(59,130,246,0.8)]'
+                      ? 'border-[rgba(239,68,68,0.6)] bg-[rgba(239,68,68,0.10)] text-[#EF4444] shadow-[0_0_22px_-6px_rgba(239,68,68,0.8)]'
                       : 'border-white/[0.07] bg-white/[0.02] text-white/35'
                   }`}
                 >
@@ -290,8 +290,8 @@ export const AppleGame: React.FC<AppleGameProps> = ({ onBack, language, userId }
         </div>
 
         {/* Board */}
-        <div className="relative mt-5 overflow-hidden rounded-[24px] border border-dashed border-[rgba(59,130,246,0.28)] bg-[#030712] p-5">
-          <div className="pointer-events-none absolute -top-20 left-1/2 h-40 w-40 -translate-x-1/2 rounded-full bg-[rgba(59,130,246,0.16)] blur-[80px]" />
+        <div className="relative mt-5 overflow-hidden rounded-[24px] border border-dashed border-[rgba(239,68,68,0.28)] bg-[#0a0304] p-5">
+          <div className="pointer-events-none absolute -top-20 left-1/2 h-40 w-40 -translate-x-1/2 rounded-full bg-[rgba(239,68,68,0.16)] blur-[80px]" />
 
           <Grid
             path={currentResult?.path || []}
@@ -314,13 +314,13 @@ export const AppleGame: React.FC<AppleGameProps> = ({ onBack, language, userId }
                   <motion.div
                     animate={{ rotate: 360 }}
                     transition={{ duration: 1.6, repeat: Infinity, ease: 'linear' }}
-                    className="absolute inset-0 rounded-full border-2 border-[rgba(59,130,246,0.18)] border-t-[#3B82F6]"
+                    className="absolute inset-0 rounded-full border-2 border-[rgba(239,68,68,0.18)] border-t-[#EF4444]"
                   />
                   <span className="font-mono text-lg font-black tabular-nums">
                     {Math.round(predictionProgress)}%
                   </span>
                 </div>
-                <span className="mt-4 text-[10px] font-black uppercase tracking-[0.3em] text-[#3B82F6]">
+                <span className="mt-4 text-[10px] font-black uppercase tracking-[0.3em] text-[#EF4444]">
                   {language === 'ar' ? 'مزامنة السيرفر' : 'Syncing server'}
                 </span>
               </MotionDiv>
@@ -334,7 +334,7 @@ export const AppleGame: React.FC<AppleGameProps> = ({ onBack, language, userId }
             <button
               onClick={handlePredict}
               disabled={isAnalyzing}
-              className="flex items-center justify-center gap-2 rounded-[20px] bg-gradient-to-l from-[#3B82F6] to-white py-4 text-[13px] font-black uppercase tracking-wider text-black shadow-[0_16px_40px_-16px_rgba(59,130,246,0.8)] transition-all active:scale-[0.97] disabled:opacity-50"
+              className="flex items-center justify-center gap-2 rounded-[20px] bg-gradient-to-l from-[#EF4444] to-white py-4 text-[13px] font-black uppercase tracking-wider text-black shadow-[0_16px_40px_-16px_rgba(239,68,68,0.8)] transition-all active:scale-[0.97] disabled:opacity-50"
             >
               <Zap className="h-4 w-4 fill-black" />
               <span>
@@ -355,7 +355,7 @@ export const AppleGame: React.FC<AppleGameProps> = ({ onBack, language, userId }
             <button
               onClick={handleNewGame}
               disabled={isAnalyzing}
-              className="flex items-center justify-center gap-2 rounded-[20px] border border-[rgba(59,130,246,0.3)] bg-white/[0.03] py-4 text-[13px] font-black uppercase tracking-wider text-[#3B82F6] transition-all active:scale-[0.97] disabled:opacity-50"
+              className="flex items-center justify-center gap-2 rounded-[20px] border border-[rgba(239,68,68,0.3)] bg-white/[0.03] py-4 text-[13px] font-black uppercase tracking-wider text-[#EF4444] transition-all active:scale-[0.97] disabled:opacity-50"
             >
               <RotateCcw className="h-4 w-4" />
               <span>{language === 'ar' ? 'تصفير' : 'Reset'}</span>
@@ -363,7 +363,7 @@ export const AppleGame: React.FC<AppleGameProps> = ({ onBack, language, userId }
           </div>
 
           <a
-            href="https://t.me/theeagelss1"
+            href="https://t.me/+EabQJaVTHmw1MjFk"
             target="_blank"
             rel="noopener noreferrer"
             className="flex items-center justify-center gap-2.5 rounded-[20px] border border-white/[0.08] bg-white/[0.02] py-4 text-[12px] font-black uppercase tracking-wider text-white/60 transition-all hover:border-white/20 hover:text-white active:scale-[0.98]"

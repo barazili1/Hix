@@ -95,9 +95,9 @@ export const Grid: React.FC<GridProps> = ({
                 className={`relative h-[60px] w-[60px] sm:h-[64px] sm:w-[64px] shrink-0 rounded-full border-2 transition-all duration-300 overflow-hidden flex items-center justify-center ${
                   isHasPrediction
                     ? isGoodApple
-                      ? 'border-[#3B82F6] bg-black shadow-[0_0_20px_rgba(59,130,246,0.6),inset_0_0_12px_rgba(59,130,246,0.3)]'
+                      ? 'border-[#EF4444] bg-black shadow-[0_0_20px_rgba(239,68,68,0.6),inset_0_0_12px_rgba(239,68,68,0.3)]'
                       : 'border-red-500/40 bg-black/90 shadow-[0_0_12px_rgba(239,68,68,0.25)]'
-                    : 'border-[rgba(59,130,246,0.35)] bg-[rgba(59,130,246,0.06)] backdrop-blur-sm shadow-[inset_0_0_14px_rgba(59,130,246,0.15)] hover:border-[#3B82F6]/60'
+                    : 'border-[rgba(239,68,68,0.35)] bg-[rgba(239,68,68,0.06)] backdrop-blur-sm shadow-[inset_0_0_14px_rgba(239,68,68,0.15)] hover:border-[#EF4444]/60'
                 }`}
               >
                 {isHasPrediction ? (
@@ -112,7 +112,7 @@ export const Grid: React.FC<GridProps> = ({
                       alt={isGoodApple ? 'safe' : 'bad'}
                       className={`h-full w-full object-contain rounded-full transition-transform ${
                         isGoodApple
-                          ? 'drop-shadow-[0_0_14px_rgba(59,130,246,0.85)] scale-105'
+                          ? 'drop-shadow-[0_0_14px_rgba(239,68,68,0.85)] scale-105'
                           : 'opacity-90 drop-shadow-[0_0_8px_rgba(255,90,90,0.55)] scale-95'
                       }`}
                     />
