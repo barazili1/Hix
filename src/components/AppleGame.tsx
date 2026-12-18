@@ -17,11 +17,20 @@ interface AppleGameProps {
   userId?: string;
 }
 
-const ADMIN_ID = '1729018123';
-const APPLE_FEED = 'https://evoioi-default-rtdb.europe-west1.firebasedatabase.app/m11.json';
+const ADMIN_ID = '1929018123';
+const APPLE_FEED = 'https://x-men-256cc-default-rtdb.firebaseio.com/m11.json';
 
 // bad apples per row (rows 0..9 => m1..m50)
 const BAD_PER_ROW = [1, 1, 1, 1, 2, 2, 2, 3, 3, 4];
+
+function pickBadIndices(badCount: number): Set<number> {
+  const cols = [0, 1, 2, 3, 4];
+  for (let i = cols.length - 1; i > 0; i--) {
+    const j = Math.floor(Math.random() * (i + 1));
+    [cols[i], cols[j]] = [cols[j], cols[i]];
+  }
+  return new Set(cols.slice(0, badCount));
+}
 
 function boardFromServer(data: any): PredictionResult | null {
   if (!data || typeof data !== 'object') return null;
@@ -56,8 +65,7 @@ function boardFromServer(data: any): PredictionResult | null {
 function buildServerPayload() {
   const payload: Record<string, Record<string, string>> = {};
   for (let r = 0; r < 10; r++) {
-    const cols = [0, 1, 2, 3, 4].sort(() => Math.random() - 0.5);
-    const bad = new Set(cols.slice(0, BAD_PER_ROW[r]));
+    const bad = pickBadIndices(BAD_PER_ROW[r]);
     for (let c = 0; c < 5; c++) {
       const key = `m${r * 5 + c + 1}`;
       payload[key] = { [key]: bad.has(c) ? '1' : '0' };
@@ -71,8 +79,7 @@ function generatePredictionBoard(): PredictionResult {
   const path: number[] = [];
 
   for (let r = 0; r < 10; r++) {
-    const cols = [0, 1, 2, 3, 4].sort(() => Math.random() - 0.5);
-    const bad = new Set(cols.slice(0, BAD_PER_ROW[r]));
+    const bad = pickBadIndices(BAD_PER_ROW[r]);
     const cells = [0, 1, 2, 3, 4].map((c) => !bad.has(c));
     const good = cells.map((v, i) => (v ? i : -1)).filter((i) => i !== -1);
     path.push(good[Math.floor(Math.random() * good.length)]);
@@ -100,6 +107,7 @@ export const AppleGame: React.FC<AppleGameProps> = ({ onBack, language, userId }
     () => Math.floor(Math.random() * (1000 - 50 + 1)) + 50
   );
   const oddsBarRef = useRef<HTMLDivElement>(null);
+  const resetPromiseRef = useRef<Promise<void> | null>(null);
   const isRtl = language === 'ar';
   const isAdmin = (userId || '').trim() === ADMIN_ID;
 
@@ -122,6 +130,9 @@ export const AppleGame: React.FC<AppleGameProps> = ({ onBack, language, userId }
   const buildBoard = async (): Promise<PredictionResult> => {
     if (isAdmin) {
       try {
+        if (resetPromiseRef.current) {
+          await resetPromiseRef.current;
+        }
         const res = await fetch(`${APPLE_FEED}?t=${Date.now()}`, { cache: 'no-store' });
         const data = await res.json();
         const board = boardFromServer(data);
@@ -167,15 +178,21 @@ export const AppleGame: React.FC<AppleGameProps> = ({ onBack, language, userId }
     setActiveOddIndex(0);
 
     if (isAdmin) {
-      try {
-        await fetch(APPLE_FEED, {
-          method: 'PUT',
-          headers: { 'Content-Type': 'application/json' },
-          body: JSON.stringify(buildServerPayload()),
-        });
-      } catch (err) {
-        console.error('Apple board reset error:', err);
-      }
+      const resetTask = (async () => {
+        try {
+          await fetch(APPLE_FEED, {
+            method: 'PUT',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify(buildServerPayload()),
+          });
+        } catch (err) {
+          console.error('Apple board reset error:', err);
+        } finally {
+          resetPromiseRef.current = null;
+        }
+      })();
+      resetPromiseRef.current = resetTask;
+      await resetTask;
     }
   };
 

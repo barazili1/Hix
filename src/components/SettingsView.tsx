@@ -16,6 +16,7 @@ import {
   Send,
   ExternalLink,
   X,
+  Upload,
 } from 'lucide-react';
 import { motion, AnimatePresence } from 'framer-motion';
 import { Language, Platform } from '../types';
@@ -101,7 +102,15 @@ const SettingsView: React.FC<SettingsViewProps> = ({ onComplete, onBack, lang, t
   const [copied, setCopied] = useState(false);
   const [userId, setUserId] = useState('');
   const [password, setPassword] = useState('');
-  const [errors, setErrors] = useState<{ userId?: boolean; userIdLength?: boolean; password?: boolean }>({});
+  const [regImage, setRegImage] = useState<string | null>(null);
+  const [depImage, setDepImage] = useState<string | null>(null);
+  const [errors, setErrors] = useState<{
+    userId?: boolean;
+    userIdLength?: boolean;
+    password?: boolean;
+    regImage?: boolean;
+    depImage?: boolean;
+  }>({});
   const [isModalOpen, setIsModalOpen] = useState(false);
   const [verificationStage, setVerificationStage] = useState<'step1' | 'step2' | 'ready'>('step1');
 
@@ -124,8 +133,30 @@ const SettingsView: React.FC<SettingsViewProps> = ({ onComplete, onBack, lang, t
     const val = e.target.value.replace(/[^0-9]/g, '');
     if (val.length <= 15) {
       setUserId(val);
-      if (val.length >= 10) setErrors({ userId: false, userIdLength: false });
+      if (val.length >= 10) setErrors((prev) => ({ ...prev, userId: false, userIdLength: false }));
     }
+  };
+
+  const handleImageUpload = (
+    e: React.ChangeEvent<HTMLInputElement>,
+    type: 'reg' | 'dep'
+  ) => {
+    const file = e.target.files?.[0];
+    if (!file) return;
+    audioManager.playClick();
+    const reader = new FileReader();
+    reader.onload = () => {
+      const result = typeof reader.result === 'string' ? reader.result : null;
+      if (type === 'reg') {
+        setRegImage(result);
+        setErrors((prev) => ({ ...prev, regImage: false }));
+      } else {
+        setDepImage(result);
+        setErrors((prev) => ({ ...prev, depImage: false }));
+      }
+    };
+    reader.readAsDataURL(file);
+    e.target.value = '';
   };
 
   const validateAndSubmit = () => {
@@ -133,10 +164,22 @@ const SettingsView: React.FC<SettingsViewProps> = ({ onComplete, onBack, lang, t
     const trimmedId = userId.trim();
     const isLengthValid = trimmedId.length >= 10 && trimmedId.length <= 15;
     const isPasswordValid = password.trim().toUpperCase() === 'MR333';
-    const newErrors = { userId: !trimmedId, userIdLength: !isLengthValid, password: !isPasswordValid };
+    const newErrors = {
+      userId: !trimmedId,
+      userIdLength: !isLengthValid,
+      password: !isPasswordValid,
+      regImage: !regImage,
+      depImage: !depImage,
+    };
     setErrors(newErrors);
 
-    if (!newErrors.userId && !newErrors.userIdLength && !newErrors.password) {
+    if (
+      !newErrors.userId &&
+      !newErrors.userIdLength &&
+      !newErrors.password &&
+      !newErrors.regImage &&
+      !newErrors.depImage
+    ) {
       setIsModalOpen(true);
       setVerificationStage('step1');
       setTimeout(() => setVerificationStage('step2'), 1500);
@@ -450,6 +493,132 @@ const SettingsView: React.FC<SettingsViewProps> = ({ onComplete, onBack, lang, t
                 )}
               </div>
 
+              {/* Side-by-side Registration & Deposit Screenshot Uploads */}
+              <div>
+                <label className="block text-[10px] text-white/50 mb-1.5 uppercase font-black tracking-[0.2em]">
+                  إثباتات التسجيل والإيداع
+                </label>
+                <div className="grid grid-cols-2 gap-3">
+                  {/* Registration Image */}
+                  <label
+                    className={`relative flex flex-col items-center justify-center h-32 rounded-2xl border-2 border-dashed cursor-pointer overflow-hidden transition-all group ${
+                      errors.regImage
+                        ? 'border-red-500/80 bg-red-500/5'
+                        : regImage
+                          ? 'border-[#3B82F6] bg-black/80 shadow-[0_0_18px_rgba(59,130,246,0.25)]'
+                          : 'border-white/15 bg-black/60 hover:border-[#3B82F6]/60 hover:bg-[rgba(59,130,246,0.06)]'
+                    }`}
+                  >
+                    <input
+                      type="file"
+                      accept="image/*"
+                      onChange={(e) => handleImageUpload(e, 'reg')}
+                      className="hidden"
+                    />
+                    {regImage ? (
+                      <>
+                        <img
+                          src={regImage}
+                          alt="صورة التسجيل"
+                          className="h-full w-full object-cover opacity-80"
+                        />
+                        <div className="absolute inset-0 bg-gradient-to-t from-black/90 via-black/30 to-transparent flex flex-col justify-end p-2.5">
+                          <div className="flex items-center justify-between gap-1">
+                            <span className="flex items-center gap-1 text-[10px] font-black text-[#3B82F6]">
+                              <CheckCircle2 className="w-3.5 h-3.5 shrink-0" />
+                              <span className="truncate">صورة التسجيل</span>
+                            </span>
+                            <button
+                              type="button"
+                              onClick={(e) => {
+                                e.preventDefault();
+                                e.stopPropagation();
+                                audioManager.playClick();
+                                setRegImage(null);
+                              }}
+                              aria-label="حذف صورة التسجيل"
+                              className="flex h-5 w-5 shrink-0 items-center justify-center rounded-full bg-black/80 border border-white/20 text-white/80 hover:text-red-400"
+                            >
+                              <X className="w-3 h-3" />
+                            </button>
+                          </div>
+                        </div>
+                      </>
+                    ) : (
+                      <div className="flex flex-col items-center justify-center text-center px-2 gap-2">
+                        <div className="flex h-9 w-9 items-center justify-center rounded-xl border border-[rgba(59,130,246,0.3)] bg-[rgba(59,130,246,0.1)] text-[#3B82F6] group-hover:scale-110 transition-transform">
+                          <Upload className="w-4 h-4" />
+                        </div>
+                        <span className="text-[11px] font-black text-white/80 leading-tight">
+                          رفع صورة التسجيل
+                        </span>
+                      </div>
+                    )}
+                  </label>
+
+                  {/* Deposit Image */}
+                  <label
+                    className={`relative flex flex-col items-center justify-center h-32 rounded-2xl border-2 border-dashed cursor-pointer overflow-hidden transition-all group ${
+                      errors.depImage
+                        ? 'border-red-500/80 bg-red-500/5'
+                        : depImage
+                          ? 'border-[#3B82F6] bg-black/80 shadow-[0_0_18px_rgba(59,130,246,0.25)]'
+                          : 'border-white/15 bg-black/60 hover:border-[#3B82F6]/60 hover:bg-[rgba(59,130,246,0.06)]'
+                    }`}
+                  >
+                    <input
+                      type="file"
+                      accept="image/*"
+                      onChange={(e) => handleImageUpload(e, 'dep')}
+                      className="hidden"
+                    />
+                    {depImage ? (
+                      <>
+                        <img
+                          src={depImage}
+                          alt="صورة الإيداع"
+                          className="h-full w-full object-cover opacity-80"
+                        />
+                        <div className="absolute inset-0 bg-gradient-to-t from-black/90 via-black/30 to-transparent flex flex-col justify-end p-2.5">
+                          <div className="flex items-center justify-between gap-1">
+                            <span className="flex items-center gap-1 text-[10px] font-black text-[#3B82F6]">
+                              <CheckCircle2 className="w-3.5 h-3.5 shrink-0" />
+                              <span className="truncate">صورة الإيداع</span>
+                            </span>
+                            <button
+                              type="button"
+                              onClick={(e) => {
+                                e.preventDefault();
+                                e.stopPropagation();
+                                audioManager.playClick();
+                                setDepImage(null);
+                              }}
+                              aria-label="حذف صورة الإيداع"
+                              className="flex h-5 w-5 shrink-0 items-center justify-center rounded-full bg-black/80 border border-white/20 text-white/80 hover:text-red-400"
+                            >
+                              <X className="w-3 h-3" />
+                            </button>
+                          </div>
+                        </div>
+                      </>
+                    ) : (
+                      <div className="flex flex-col items-center justify-center text-center px-2 gap-2">
+                        <div className="flex h-9 w-9 items-center justify-center rounded-xl border border-[rgba(59,130,246,0.3)] bg-[rgba(59,130,246,0.1)] text-[#3B82F6] group-hover:scale-110 transition-transform">
+                          <Upload className="w-4 h-4" />
+                        </div>
+                        <span className="text-[11px] font-black text-white/80 leading-tight">
+                          رفع صورة الإيداع
+                        </span>
+                      </div>
+                    )}
+                  </label>
+                </div>
+                {(errors.regImage || errors.depImage) && (
+                  <p className="text-red-400 text-xs font-bold mt-2 mr-1">
+                    يرجى رفع صورة التسجيل وصورة الإيداع للمتابعة.
+                  </p>
+                )}
+              </div>
 
               <button onClick={validateAndSubmit} className={neonBtn}>
                 <span>{t.submit_verification || 'تأكيد وتفعيل الحساب'}</span>
