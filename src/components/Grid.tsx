@@ -61,7 +61,7 @@ export const Grid: React.FC<GridProps> = ({
   }, [predictionId, isHasPrediction]);
 
   return (
-    <div dir="ltr" className="relative w-full mx-auto select-none flex flex-col items-center bg-transparent">
+    <div dir="ltr" style={{ direction: 'ltr' }} className="relative w-full mx-auto select-none flex flex-col items-center bg-transparent">
       <div className={`w-full max-w-md flex flex-col items-center gap-3 p-2 relative z-10 transition-all duration-500 ${showSuccessFlash ? 'brightness-125 scale-[1.02]' : ''}`}>
         
         {/* Selected Multiplier Header Indicator */}
@@ -84,7 +84,8 @@ export const Grid: React.FC<GridProps> = ({
           animate={{ opacity: 1, scale: 1 }}
           transition={{ duration: 0.3 }}
           dir="ltr"
-          className="flex items-center justify-center gap-2.5 w-full max-w-[340px] my-2"
+          style={{ direction: 'ltr' }}
+          className="flex flex-row items-center justify-center gap-2.5 w-full max-w-[340px] my-2"
         >
           {Array.from({ length: COLS }).map((_, colIndex) => {
             const isGoodApple = isHasPrediction && rowGrid ? rowGrid[colIndex] : false;

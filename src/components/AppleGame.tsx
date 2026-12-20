@@ -269,6 +269,8 @@ export const AppleGame: React.FC<AppleGameProps> = ({ onBack, language, userId }
         <div className="mt-6">
           <div
             ref={oddsBarRef}
+            dir="ltr"
+            style={{ direction: 'ltr' }}
             className="no-scrollbar pointer-events-none flex items-center gap-2 overflow-x-auto scroll-smooth py-1"
           >
             {MULTIPLIERS.map((item, i) => {
